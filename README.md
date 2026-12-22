@@ -1,2 +1,46 @@
-# beatdeck_cli
-CLI version a script program designed to respond to any sound with haptic vibration motors from Steam Deck.
+# DeckBeat
+
+Вибрация контроллера Steam Deck / Linux в такт музыке, видео и играм.
+
+## Что умеет
+- Захватывает **системный звук** через PipeWire/PulseAudio (`parec --device=@DEFAULT_MONITOR@`), а не микрофон — автоматически следует за динамиками или Bluetooth-наушниками.
+- Работает **без `sudo`** на SteamOS / Bazzite (если у пользователя есть ACL-доступ к `/dev/input/event*`).
+- **Адаптивный анализ ритма**: FFT (окно Хэнна 2048) + Spectral Flux, скользящий порог подстраивается под громкость трека, оценка темпа (BPM) адаптирует интервал между ударами.
+- Раздельные моторы:
+  - **Сильный мотор (L)** — бочка и бас (35–145 Гц).
+  - **Слабый мотор (R)** — снейр / хлопки / перкуссия (145–4200 Гц).
+- Два режима работы: `beat` (чёткие удары в такт) и `continuous` (плавная волна под бас).
+
+## Запуск
+
+Перейдите в папку проекта (от **обычного пользователя**, без `sudo`!):
+
+```bash
+# 1. Проверить, какие контроллеры и аудиоисточники видны
+python3 main.py --list
+
+# 2. Короткий тест вибрации
+python3 main.py --test
+
+# 3. Запустить подстройку под ритм (системный звук)
+python3 main.py
+```
+
+## Полезные флаги
+
+```bash
+# Плавная вибрация под бас (хорошо для фильмов, игр, эмбиента)
+python3 main.py --mode continuous
+
+# Усилить / ослабить вибрацию
+python3 main.py --intensity 1.3
+python3 main.py --intensity 0.6
+
+# Более чувствительный отклик (больше ударов) или более строгий (только мощные кики)
+python3 main.py --sensitivity 1.0
+python3 main.py --sensitivity 1.8
+
+# Указать конкретный контроллер или аудиоисточник вручную
+python3 main.py --device /dev/input/event7
+python3 main.py --mic
+```
