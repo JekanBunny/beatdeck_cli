@@ -1,3 +1,5 @@
+![Обложка](https://github.com/JekanBunny/beatdeck_cli/blob/main/BeatDeck_%20Feel%20the%20Beat%20in%20Your%20Hands.png?raw=true)
+
 # DeckBeat
 
 Вибрация контроллера Steam Deck / Linux в такт музыке, видео и играм.
